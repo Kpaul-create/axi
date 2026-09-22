@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   AXI terminal theme.
+
+   Tailwind v4 is CSS-first: the design tokens live in this `@theme` block, not
+   in a `tailwind.config.ts` (which this setup does not read).
+   ──────────────────────────────────────────────────────────────────────────── */
+
+:root {
+    --background: #06070a;
+    --foreground: #d7dbe0;
+}
+
+@theme {
+    /* zinc = structure, emerald = money / verified state */
+    --color-axi-void: #06070a;
+    --color-axi-panel: #0b0d11;
+    --color-axi-panel-2: #10131a;
+    --color-axi-line: #1e2230;
+    --color-axi-line-bright: #2b3245;
+    --color-axi-muted: #6b7280;
+    --color-axi-text: #d7dbe0;
+    --color-axi-emerald: #10b981;
+    --color-axi-emerald-dim: #064e3b;
+    --color-axi-emerald-glow: #34d399;
+    --color-axi-amber: #f59e0b;
+    --color-axi-rose: #f43f5e;
+    --color-axi-cyan: #22d3ee;
+
+    --shadow-terminal: 0 0 0 1px var(--color-axi-line), 0 18px 40px -24px #000;
+    --shadow-glow: 0 0 24px -6px color-mix(in oklab, var(--color-axi-emerald) 55%, transparent);
+}
+
+/* Font families are `var()` references, so they must be inlined rather than
+   emitted as `--font-*` custom properties. */
+@theme inline {
+    --font-sans: var(--font-geist-sans);
+    --font-mono: var(--font-geist-mono);
+}
+
+@layer base {
+    * {
+        border-color: var(--color-axi-line);
+    }
+
+    html {
+        color-scheme: dark;
+    }
+
+    body {
+        background-color: var(--color-axi-void);
+        color: var(--color-axi-text);
+        font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+        /* faint CRT grid + vignette */
+        background-image:
+            radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.06), transparent 55%),
+            linear-gradient(to right, rgba(30, 34, 48, 0.35) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(30, 34, 48, 0.35) 1px, transparent 1px);
+        background-size: 100% 100%, 44px 44px, 44px 44px;
+    }
+
+    ::selection {
+        background: var(--color-axi-emerald-dim);
+        color: #ecfdf5;
+    }
+
+    ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: var(--color-axi-panel);
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: var(--color-axi-line-bright);
+        border-radius: 9999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--color-axi-emerald-dim);
+    }
+}
+
+@utility panel {
+    background-color: var(--color-axi-panel);
+    border: 1px solid var(--color-axi-line);
+    border-radius: 0.25rem;
+    box-shadow: var(--shadow-terminal);
+}
+
+@utility prompt-line {
+    /* renders a `$ ` shell prompt before the first line of text */
+    &::before {
+        content: "$ ";
+        color: var(--color-axi-emerald);
+    }
+}
+
+@utility text-glow {
+    text-shadow: 0 0 12px color-mix(in oklab, currentColor 60%, transparent);
+}
+
+@utility scanlines {
+    position: relative;
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: repeating-linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.02) 0px,
+            rgba(255, 255, 255, 0.02) 1px,
+            transparent 1px,
+            transparent 3px
+        );
+    }
+}
+
+@keyframes axi-blink {
+    0%,
+    49% {
+        opacity: 1;
+    }
+    50%,
+    100% {
+        opacity: 0;
+    }
+}
+
+@utility caret {
+    animation: axi-blink 1.05s steps(1) infinite;
+}

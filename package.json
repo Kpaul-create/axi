@@ -6,12 +6,23 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "verify": "npm run typecheck && npm run lint"
   },
   "dependencies": {
+    "@cashu/cashu-ts": "^4.10.2",
+    "@noble/hashes": "^2.4.0",
+    "@noble/secp256k1": "^3.2.0",
+    "@nostr-dev-kit/ndk": "^3.0.3",
+    "@types/three": "^0.186.0",
+    "lucide-react": "^1.47.0",
     "next": "16.3.5",
+    "nostr-tools": "^2.25.2",
     "react": "19.2.8",
-    "react-dom": "19.2.8"
+    "react-dom": "19.2.8",
+    "snarkjs": "^0.7.6",
+    "three": "^0.186.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
